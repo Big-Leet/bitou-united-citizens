@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitou United Citizens</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    min-height:100vh;
+
+    background-image:url('together.png');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    color:white;
+}
+
+.container{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+}
+
+.panel{
+    background:rgba(0,0,0,0.65);
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left-panel h1{
+    font-size:3rem;
+    margin-bottom:25px;
+}
+
+.left-panel p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.middle-panel{
+    text-align:center;
+}
+
+.candidate-photo{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid white;
+    margin:0 auto 25px auto;
+}
+
+.middle-panel h2{
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.query-input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:5px;
+    font-size:1rem;
+}
+
+.radio-group{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:15px 0;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    background:#e63946;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:1.1rem;
+    font-weight:bold;
+}
+
+.submit-btn:hover{
+    background:#c1121f;
+}
+
+.right-panel{
+    text-align:center;
+}
+
+.logo{
+    width:280px;
+    max-width:100%;
+    margin:0 auto 20px auto;
+}
+
+.party-name{
+    font-size:3rem;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.candidate-name{
+    font-size:1.8rem;
+    margin-bottom:10px;
+}
+
+.party-head{
+    color:#ff4040;
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+.quote{
+    font-style:italic;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.call-link{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    background:#e63946;
+    padding:15px 25px;
+    border-radius:50px;
+    font-weight:bold;
+}
+
+#success-view{
+    display:none;
+}
+
+@media(max-width:900px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .party-name{
+        font-size:2rem;
+    }
+
+    .left-panel h1{
+        font-size:2rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+
+    <section class="panel left-panel">
+
+        <h1>
+            From the municipal accounting offices to the heart of our community.
+        </h1>
+
+        <p>
+            We are building an inclusive future rooted in financial accountability,
+            open communication and real representation.
+        </p>
+
+        <br><br>
+
+        <p>
+            Together, we can create a Bitou where every voice is heard and every
+            resident matters.
+        </p>
+
+    </section>
+
+    <!-- MIDDLE -->
+
+    <section class="panel middle-panel">
+
+        <div id="form-view">
+
+            <img src="mydad.png"
+                 alt="Mzolisi Christopher Satula"
+                 class="candidate-photo">
+
+            <h2>Join The Movement</h2>
+
+            <p style="margin-bottom:20px;">
+                Type your details separated by commas.
+            </p>
+
+            <iframe
+                name="hidden_iframe"
+                style="display:none;"
+                onload="if(submitted){showSuccess();}">
+            </iframe>
+
+<form action="https://formspree.io/f/xaqgyaev" method="POST">
+
+  <div style="margin-bottom:20px;">
+    <label for="full-name">Full Name:</label><br>
+    <input type="text"
+           id="full-name"
+           name="full_name"
+           required
+           style="width:100%; padding:12px;">
+  </div>
+
+  <div style="margin-bottom:20px;">
+    <label for="phone">Phone Number:</label><br>
+    <input type="tel"
+           id="phone"
+           name="phone_number"
+           required
+           style="width:100%; padding:12px;">
+  </div>
+
+  <div style="margin-bottom:20px;">
+    <label for="id-number">ID Number:</label><br>
+    <input type="text"
+           id="id-number"
+           name="id_number"
+           required
+           style="width:100%; padding:12px;">
+  </div>
+
+  <div style="margin-bottom:20px;">
+    <label for="email">Email Address:</label><br>
+    <input type="email"
+           id="email"
+           name="email"
+           required
+           style="width:100%; padding:12px;">
+  </div>
+
+  <div style="margin-bottom:25px;">
+    <label>Have you been registered to vote?</label><br><br>
+
+    <label>
+      <input type="radio"
+             name="registered_to_vote"
+             value="Yes"
+             required>
+      Yes
+    </label>
+
+    <br>
+
+    <label>
+      <input type="radio"
+             name="registered_to_vote"
+             value="No">
+      No
+    </label>
+  </div>
+
+  <button type="submit"
+          style="width:100%; padding:15px;">
+    Submit Registration
+  </button>
+
+</form>
+
+
+        </div>
+
+        <div id="success-view">
+
+            <h2>Thank You For Registering</h2>
+
+            <p style="margin-top:20px;">
+                Together we stand strong.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- RIGHT -->
+
+    <section class="panel right-panel">
+
+        <img src="bucs.png"
+             alt="BUCS Logo"
+             class="logo">
+
+        <div class="party-name">
+            BITOU UNITED CITIZENS
+        </div>
+
+        <div class="candidate-name">
+            Mzolisi Christopher Satula
+        </div>
+
+        <div class="party-head">
+            PARTY HEAD
+        </div>
+
+        <div class="quote">
+            "As a resident who has watched my children grow and prosper here,
+            I'm using my experience in local government finance to ensure that
+            honest parents and tired adults are no longer ignored."
+        </div>
+
+        <p style="margin-bottom:20px;">
+            Have questions or want to speak directly?
+        </p>
+
+        <a href="tel:+27796147549"
+           class="call-link">
+           +27 79 614 7549
+        </a>
+
+    </section>
+
+</div>
+
+<script>
+
+let submitted = false;
+
+function parseQueryText(){
+
+    const query =
+        document.getElementById('shortQuery').value;
+
+    const details =
+        query.split(',').map(item => item.trim());
+
+    document.getElementById('hiddenName').value =
+        details[0] || '';
+
+    document.getElementById('hiddenPhone').value =
+        details[1] || '';
+
+    document.getElementById('hiddenID').value =
+        details[2] || '';
+
+    document.getElementById('hiddenEmail').value =
+        details[3] || '';
+}
+
+function showSuccess(){
+
+    document.getElementById('form-view').style.display = 'none';
+
+    document.getElementById('success-view').style.display = 'block';
+}
+
+</script>
+
+</body>
+</html>
